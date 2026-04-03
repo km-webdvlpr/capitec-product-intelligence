@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capitec - Consumer Fintech Ecosystem Adoption Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --teal: #0f7173;
+      --blue: #237a9e;
+      --sand: #efe7da;
+      --paper: #f7f4ee;
+      --ink: #132030;
+      --muted: #667085;
+      --coral: #d95d39;
+      --rule: rgba(19, 32, 48, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Space Grotesk", Arial, sans-serif; line-height: 1.6; }
+    img { width: 100%; display: block; border: 1px solid var(--rule); background: #fff; }
+    .hero { background: linear-gradient(135deg, #0d1b2a 0%, #132840 65%, #0f7173 100%); color: #fff; padding: 48px 0 40px; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #9fd9d3; margin-bottom: 14px; }
+    h1 { margin: 0 0 14px; font-size: clamp(38px, 5vw, 70px); line-height: 0.98; letter-spacing: -0.03em; }
+    .hero p { max-width: 760px; margin: 0 0 20px; color: rgba(255,255,255,0.82); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.16); font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+    .hero-meta span { color: rgba(255,255,255,0.92); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: -24px; }
+    .kpi-card { background: #fff; border: 1px solid var(--rule); padding: 18px; box-shadow: 0 18px 36px rgba(13, 27, 42, 0.06); }
+    .kpi-label { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .kpi-value { font-size: 28px; font-weight: 700; line-height: 1; color: var(--navy); }
+    .kpi-meta { margin-top: 7px; font-size: 12px; color: var(--muted); }
+    main { padding: 40px 0 56px; }
+    section { margin-bottom: 42px; }
+    .section-label { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    h2 { margin: 0 0 8px; font-size: clamp(28px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.02em; }
+    .section-desc { margin: 0 0 22px; max-width: 760px; color: var(--muted); }
+    .grid-2, .rec-grid { display: grid; gap: 22px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rec-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .panel { background: #fff; border: 1px solid var(--rule); padding: 24px; }
+    .panel h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); }
+    .panel p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    .insight-box { margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--teal); background: var(--sand); font-size: 13px; color: var(--ink); }
+    .signal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .signal-card { background: var(--sand); padding: 16px; }
+    .signal-card strong { display: block; font-size: 28px; line-height: 1; margin-bottom: 6px; color: var(--navy); }
+    .signal-card span { font-family: "IBM Plex Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    .signal-card p { margin: 8px 0 0; font-size: 12px; color: var(--ink); }
+    .rec-card { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: 20px; }
+    .rec-card::before { content: attr(data-n); position: absolute; right: 10px; top: -8px; font-size: 74px; line-height: 1; color: rgba(255,255,255,0.05); font-weight: 700; }
+    .rec-tag { display: inline-block; margin-bottom: 12px; padding: 3px 8px; font-family: "IBM Plex Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 2px; }
+    .rec-tag.growth { background: var(--teal); }
+    .rec-tag.trust { background: var(--coral); }
+    .rec-tag.depth { background: var(--blue); }
+    .rec-tag.ops { background: #7b8794; }
+    .rec-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .rec-card p { margin: 0; font-size: 12px; color: rgba(255,255,255,0.76); }
+    .method-note { margin-top: 20px; padding: 16px 18px; border: 1px solid var(--rule); background: #fff; color: var(--muted); font-size: 13px; }
+    footer { padding: 0 0 30px; }
+    .footer-line { border-top: 1px solid var(--rule); padding-top: 18px; font-family: "IBM Plex Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    @media (max-width: 980px) { .kpi-grid, .signal-grid, .rec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      .kpi-grid, .grid-2, .signal-grid, .rec-grid { grid-template-columns: 1fr; }
+      .hero { padding: 38px 0 32px; }
+      main { padding-top: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Synthetic flagship case study &middot; Consumer fintech &middot; Ecosystem adoption</div>
+      <h1>Capitec: consumer fintech ecosystem adoption intelligence</h1>
+      <p>This case is built around one question: what turns a digitally active customer into a trusted, retained, multi-product ecosystem user, and what breaks that path when failures start stacking up?</p>
+      <div class="hero-meta">
+        <div>Period <span>Jan-Mar 2026</span></div>
+        <div>Dataset <span>20,000 users &middot; synthetic consumer banking model</span></div>
+        <div>Focus <span>Activation, product depth, retention, trust friction</span></div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Digitally active</div><div class="kpi-value">65.8%</div><div class="kpi-meta">Users still active in the app over 90 days.</div></div>
+        <div class="kpi-card"><div class="kpi-label">Primary banked</div><div class="kpi-value">65.4%</div><div class="kpi-meta">Customers behaving like their account sits at the center of money movement.</div></div>
+        <div class="kpi-card"><div class="kpi-label">Deep ecosystem</div><div class="kpi-value">14.8%</div><div class="kpi-meta">Users with deeper product depth, not only transactional activity.</div></div>
+        <div class="kpi-card"><div class="kpi-label">90-day retention</div><div class="kpi-value">38.4%</div><div class="kpi-meta">Retention across the full modeled quarter.</div></div>
+        <div class="kpi-card"><div class="kpi-label">Repeat-failure churn gap</div><div class="kpi-value">10.1pp</div><div class="kpi-meta">Extra next-month churn after repeat failed transaction months.</div></div>
+      </div>
+      <section>
+        <div class="section-label">01 &middot; Activation ladder</div>
+        <h2>Growth matters less if the ecosystem path is thin.</h2>
+        <p class="section-desc">The ladder below tracks the move from opened accounts into active, primary-banked, multi-product behavior. The point is not just to count customers. The point is to see how many reach durable product depth.</p>
+        <div class="grid-2">
+          <article class="panel"><h3>Adoption ladder</h3><p>Moving from activity into depth is the real commercial step.</p><img src="./assets/adoption_ladder.png" alt="Capitec adoption ladder"><div class="insight-box">Only 14.8% of modeled users reach deep ecosystem status, which means there is still a wide middle layer of digitally active but shallow users.</div></article>
+          <article class="panel"><h3>What the ladder says</h3><p>These are the first signals that matter if the goal is stronger customer value, not only more registrations.</p><div class="signal-grid"><div class="signal-card"><span>Activation</span><strong>65.8%</strong><p>Digital use is strong enough to support self-serve growth.</p></div><div class="signal-card"><span>Depth</span><strong>39.1%</strong><p>Two-plus product use is where the ecosystem story starts to matter.</p></div><div class="signal-card"><span>Trust</span><strong>10.7%</strong><p>Repeat failure exposure is still large enough to cut into retention.</p></div></div></article>
+        </div>
+      </section>
+      <section>
+        <div class="section-label">02 &middot; Cross-sell and depth</div>
+        <h2>Some products deepen the relationship faster than others.</h2>
+        <p class="section-desc">Cross-sell should not be treated as one generic target. The real question is which products attach naturally once a user is already primary-banked, and which products signal deeper trust.</p>
+        <div class="grid-2">
+          <article class="panel"><h3>Cross-sell intensity</h3><p>Attach rates between products show which journeys reinforce each other.</p><img src="./assets/cross_sell_matrix.png" alt="Capitec cross-sell matrix"></article>
+          <article class="panel"><h3>Attach signal</h3><p>`value_services` is the easiest non-core attach among primary-banked users at 54.8%.</p><div class="insight-box">This does not mean every attach is equal. Savings and value-service adoption can widen product depth quickly, but deeper trust still depends on keeping the main banking path reliable.</div></article>
+        </div>
+      </section>
+      <section>
+        <div class="section-label">03 &middot; Retention and trust</div>
+        <h2>Depth helps retention. Failure breaks it.</h2>
+        <p class="section-desc">The strongest retention is not sitting in the light-touch layer. It shows up where users have gone deeper into the ecosystem. At the same time, repeated failed transactions erode trust fast enough to become a product problem, not only a support problem.</p>
+        <div class="grid-2">
+          <article class="panel"><h3>Retention by depth</h3><p>Product depth is strongly linked to whether customers keep showing up.</p><img src="./assets/retention_by_depth.png" alt="Retention by product depth"><div class="insight-box">Users with 4+ products retain 42.4 percentage points better than core-only users in this model.</div></article>
+          <article class="panel"><h3>Failure impact</h3><p>Repeated failed transaction months pull support demand up and make the next month more fragile.</p><img src="./assets/failure_impact.png" alt="Failure impact on next-month churn"><div class="insight-box">The trust cost of repeat failure is not subtle. It raises support demand and increases next-month churn at the same time.</div></article>
+        </div>
+      </section>
+      <section>
+        <div class="section-label">04 &middot; Next moves</div>
+        <h2>What product leadership should do next.</h2>
+        <p class="section-desc">These are practical decisions shaped by the modeled signals, not generic fintech advice.</p>
+        <div class="rec-grid">
+          <article class="rec-card" data-n="1"><div class="rec-tag growth">Growth</div><h3>Move shallow digital users into a second and third product.</h3><p>Activation alone is not enough. Durable value starts to show up once customers move beyond core banking.</p></article>
+          <article class="rec-card" data-n="2"><div class="rec-tag trust">Trust</div><h3>Escalate repeated transaction failure into weekly product review.</h3><p>Repeat failure months raise next-month churn by 10.1 percentage points versus clean transaction months.</p></article>
+          <article class="rec-card" data-n="3"><div class="rec-tag depth">Product depth</div><h3>Use `value_services` as a low-friction attach path.</h3><p>The easiest attach product among primary-banked users is already visible. That makes it a practical growth lever.</p></article>
+          <article class="rec-card" data-n="4"><div class="rec-tag ops">Operations</div><h3>Do not treat support and product as separate on failure-heavy journeys.</h3><p>Where trust breaks, both teams are looking at the same commercial problem from different sides.</p></article>
+        </div>
+        <div class="method-note">This case study uses synthetic but behaviorally consistent data designed to reflect a large consumer fintech ecosystem. It is a decision model, not a claim of access to internal Capitec data.</div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-line">Capitec product intelligence &middot; Synthetic consumer fintech model &middot; Jan-Mar 2026</div></footer>
+</body>
+</html>
