@@ -28,12 +28,12 @@ The project generates six linked synthetic datasets:
 - `data/support_events.csv`: support reasons, channels, repeat contact, and resolution time
 
 ## Key insights
-- 65.8% of modeled users stay digitally active over 90 days.
-- 65.4% behave like primary-banked customers in the quarter.
-- 14.8% reach deep ecosystem status.
-- Deep users retain 42.4 percentage points better than core-only users.
-- Repeated failure months raise next-month churn by 10.1 percentage points versus clean transaction months.
-- `value_services` is the easiest non-core attach among primary-banked users at 54.8%.
+- 65.3% of modeled users stay digitally active over 90 days.
+- 65.6% behave like primary-banked customers in the quarter.
+- 14.9% reach deep ecosystem status.
+- Deep users retain 41.6 percentage points better than core-only users.
+- Repeated failure months raise next-month churn by 9.0 percentage points versus clean transaction months.
+- `value_services` is the easiest non-core attach among primary-banked users at 54.4%.
 
 ## Business recommendations
 - Convert digitally active but shallow users into deeper product users.

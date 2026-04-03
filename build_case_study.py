@@ -176,7 +176,7 @@ def month_random_timestamp(month_start: pd.Timestamp) -> pd.Timestamp:
     return month_start + pd.Timedelta(minutes=int(RNG.integers(0, minutes - 1)))
 
 
-def generate_users(n_users: int = 20000) -> pd.DataFrame:
+def generate_users(n_users: int = 15000) -> pd.DataFrame:
     segment_probs = {segment: config["prob"] for segment, config in SEGMENT_CONFIG.items()}
     rows: list[dict[str, object]] = []
 

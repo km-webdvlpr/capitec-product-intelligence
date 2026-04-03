@@ -13,11 +13,11 @@ This model follows the consumer banking journey across activation, product attac
 - Trust friction: failed transaction exposure, support-contact rate, next-month churn gap
 
 ## Key insights
-- 65.8% of modeled users stay digitally active over 90 days.
-- 65.4% behave like primary-banked customers in the period.
-- 14.8% reach deep ecosystem status, and deeper users retain 42.4 percentage points better than core-only users.
-- Repeated failure months raise next-month churn by 10.1 percentage points versus clean transaction months.
-- `value_services` is the easiest non-core attach product among primary-banked users at 54.8% attach.
+- 65.3% of modeled users stay digitally active over 90 days.
+- 65.6% behave like primary-banked customers in the period.
+- 14.9% reach deep ecosystem status, and deeper users retain 41.6 percentage points better than core-only users.
+- Repeated failure months raise next-month churn by 9.0 percentage points versus clean transaction months.
+- `value_services` is the easiest non-core attach product among primary-banked users at 54.4% attach.
 
 ## Recommendations
 - Protect trust before pushing harder on cross-sell.

@@ -1,15 +1,15 @@
 {
-  "users": 20000,
-  "digital_active_rate": 0.6577,
-  "primary_banked_rate": 0.654,
-  "two_plus_products_rate": 0.391,
-  "deep_ecosystem_rate": 0.1479,
-  "retained_90d_rate": 0.3843,
-  "repeat_failure_share": 0.107,
-  "repeat_failure_churn_gap": 0.1011,
-  "depth_retention_lift": 0.4241,
+  "users": 15000,
+  "digital_active_rate": 0.6527,
+  "primary_banked_rate": 0.6565,
+  "two_plus_products_rate": 0.3907,
+  "deep_ecosystem_rate": 0.1493,
+  "retained_90d_rate": 0.3839,
+  "repeat_failure_share": 0.1102,
+  "repeat_failure_churn_gap": 0.0901,
+  "depth_retention_lift": 0.4161,
   "top_attach_product": "value_services",
-  "top_attach_primary_banked_rate": 0.5475,
+  "top_attach_primary_banked_rate": 0.5444,
   "avg_product_depth": 2.31,
-  "support_contact_rate": 0.1999
+  "support_contact_rate": 0.206
 }
