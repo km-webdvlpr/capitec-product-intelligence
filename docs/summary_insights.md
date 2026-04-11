@@ -15,7 +15,7 @@ This model follows the consumer banking journey across activation, product attac
 ## Key insights
 - 65.3% of modeled users stay digitally active over 90 days.
 - 65.6% behave like primary-banked customers in the period.
-- 14.9% reach deep ecosystem status, and deeper users retain 41.6 percentage points better than core-only users.
+- 13.6% reach deep ecosystem status within the digitally active, primary-banked ladder, and deeper users retain 41.6 percentage points better than core-only users.
 - Repeated failure months raise next-month churn by 9.0 percentage points versus clean transaction months.
 - `value_services` is the easiest non-core attach product among primary-banked users at 54.4% attach.
 

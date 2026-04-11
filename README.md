@@ -3,7 +3,7 @@
 Portfolio-grade product analytics case study built on realistic synthetic Capitec-shaped consumer banking data.
 
 ## Problem statement
-Capitec is not only a transacting bank. It is a consumer fintech ecosystem. The real product question is how users move from basic banking activity into trusted, retained, multi-product use, and where friction breaks that path.
+Capitec is not only an account-growth story. The more useful product question is how users move from basic banking activity into deeper product use, and where repeated failure starts to weaken that path.
 
 ## Workflow
 1. Create a synthetic user base with different banking, digital, and risk profiles
@@ -30,16 +30,16 @@ The project generates six linked synthetic datasets:
 ## Key insights
 - 65.3% of modeled users stay digitally active over 90 days.
 - 65.6% behave like primary-banked customers in the quarter.
-- 14.9% reach deep ecosystem status.
+- 13.6% reach deep ecosystem status within the digitally active, primary-banked ladder.
 - Deep users retain 41.6 percentage points better than core-only users.
 - Repeated failure months raise next-month churn by 9.0 percentage points versus clean transaction months.
 - `value_services` is the easiest non-core attach among primary-banked users at 54.4%.
 
 ## Business recommendations
-- Convert digitally active but shallow users into deeper product users.
-- Treat repeated payment failure as a trust and retention issue, not only a support issue.
-- Use the easiest attach products as deliberate ecosystem growth paths.
-- Track product depth as a practical signal of durable customer value.
+- Move digitally active but shallow users into a second product before pushing broader cross-sell.
+- Review repeated payment failure as a product-health and retention issue, not only a support issue.
+- Use savings and value-services as the first attach paths because they are the easiest additions in this model.
+- Track deeper product adoption as a watchpoint for whether value is becoming more durable.
 
 ## Project structure
 ```text

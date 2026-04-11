@@ -1104,12 +1104,14 @@ def build_outputs(
     deepest_row = depth_retention_summary.loc[depth_retention_summary["depth_bucket"].eq("4+ products")].iloc[0]
     shallow_row = depth_retention_summary.loc[depth_retention_summary["depth_bucket"].eq("Core only")].iloc[0]
     top_attach = product_attach.iloc[0]
+    ladder_two_plus = users["digital_active_90d"] & users["primary_banked_90d"] & users["product_depth_90d"].ge(3)
+    ladder_deep = users["digital_active_90d"] & users["primary_banked_90d"] & users["product_depth_90d"].ge(4)
     summary_metrics = {
         "users": int(len(users)),
         "digital_active_rate": round(float(users["digital_active_90d"].mean()), 4),
         "primary_banked_rate": round(float(users["primary_banked_90d"].mean()), 4),
-        "two_plus_products_rate": round(float(users["product_depth_90d"].ge(3).mean()), 4),
-        "deep_ecosystem_rate": round(float(users["product_depth_90d"].ge(4).mean()), 4),
+        "two_plus_products_rate": round(float(ladder_two_plus.mean()), 4),
+        "deep_ecosystem_rate": round(float(ladder_deep.mean()), 4),
         "retained_90d_rate": round(float(users["retained_90d"].mean()), 4),
         "repeat_failure_share": round(float(users["failure_exposure"].eq("repeat").mean()), 4),
         "repeat_failure_churn_gap": round(float(repeat_row["next_month_churn_rate"] - none_row["next_month_churn_rate"]), 4),
@@ -1219,7 +1221,7 @@ def write_summary_docs(artifacts: dict[str, object]) -> None:
     summary = f"""# Capitec Product Intelligence Summary
 
 ## Problem statement
-Capitec is no longer only a transacting bank story. The real product question is how digitally active customers move into deeper ecosystem use, and where trust friction breaks that path.
+Capitec is not only an account-growth story. The more useful product question is how digitally active customers move into deeper ecosystem use, and where repeated failure starts to weaken that path.
 
 ## Workflow
 This model follows the consumer banking journey across activation, product attach, repeat usage, support contact, and retention across a 90-day period.
@@ -1233,15 +1235,15 @@ This model follows the consumer banking journey across activation, product attac
 ## Key insights
 - {metrics['digital_active_rate'] * 100:.1f}% of modeled users stay digitally active over 90 days.
 - {metrics['primary_banked_rate'] * 100:.1f}% behave like primary-banked customers in the period.
-- {metrics['deep_ecosystem_rate'] * 100:.1f}% reach deep ecosystem status, and deeper users retain {metrics['depth_retention_lift'] * 100:.1f} percentage points better than core-only users.
-- Repeated failure months raise next-month churn by {metrics['repeat_failure_churn_gap'] * 100:.1f} percentage points versus clean transaction months.
+- {metrics['deep_ecosystem_rate'] * 100:.1f}% reach deep ecosystem status within the digitally active, primary-banked ladder, and deeper users retain {metrics['depth_retention_lift'] * 100:.1f} percentage points better than core-only users.
+- Repeat-failure months raise next-month churn by {metrics['repeat_failure_churn_gap'] * 100:.1f} percentage points versus clean transaction months.
 - `{metrics['top_attach_product']}` is the easiest non-core attach product among primary-banked users at {metrics['top_attach_primary_banked_rate'] * 100:.1f}% attach.
 
 ## Recommendations
-- Protect trust before pushing harder on cross-sell.
-- Convert primary-banked single-product users into savings and value-service users first.
-- Treat repeated payment failure as a trust and retention issue, not only a support issue.
-- Use deeper ecosystem adoption as a leading indicator of durable customer value.
+- Review repeated transaction failure before pushing harder on cross-sell.
+- Start with savings and value-services when moving primary-banked users beyond core banking.
+- Track repeat-failure exposure alongside support demand and next-month churn.
+- Use deeper ecosystem adoption as a watchpoint for whether product depth is becoming more durable.
 """
     (DOCS_DIR / "summary_insights.md").write_text(summary, encoding="utf-8")
 
@@ -1337,7 +1339,7 @@ This model follows the consumer banking journey across activation, product attac
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Digitally active</div><div class="kpi-value">{metrics['digital_active_rate'] * 100:.1f}%</div><div class="kpi-meta">Users still active in the app over 90 days.</div></div>
         <div class="kpi-card"><div class="kpi-label">Primary banked</div><div class="kpi-value">{metrics['primary_banked_rate'] * 100:.1f}%</div><div class="kpi-meta">Customers behaving like their account sits at the center of money movement.</div></div>
-        <div class="kpi-card"><div class="kpi-label">Deep ecosystem</div><div class="kpi-value">{metrics['deep_ecosystem_rate'] * 100:.1f}%</div><div class="kpi-meta">Users with deeper product depth, not only transactional activity.</div></div>
+        <div class="kpi-card"><div class="kpi-label">Deep ecosystem</div><div class="kpi-value">{metrics['deep_ecosystem_rate'] * 100:.1f}%</div><div class="kpi-meta">Users who reach deeper product depth within the digitally active, primary-banked ladder.</div></div>
         <div class="kpi-card"><div class="kpi-label">90-day retention</div><div class="kpi-value">{metrics['retained_90d_rate'] * 100:.1f}%</div><div class="kpi-meta">Retention across the full modeled quarter.</div></div>
         <div class="kpi-card"><div class="kpi-label">Repeat-failure churn gap</div><div class="kpi-value">{metrics['repeat_failure_churn_gap'] * 100:.1f}pp</div><div class="kpi-meta">Extra next-month churn after repeat failed transaction months.</div></div>
       </div>
@@ -1346,8 +1348,8 @@ This model follows the consumer banking journey across activation, product attac
         <h2>Growth matters less if the ecosystem path is thin.</h2>
         <p class="section-desc">The ladder below tracks the move from opened accounts into active, primary-banked, multi-product behavior. The point is not just to count customers. The point is to see how many reach durable product depth.</p>
         <div class="grid-2">
-          <article class="panel"><h3>Adoption ladder</h3><p>Moving from activity into depth is the real commercial step.</p><img src="./assets/adoption_ladder.png" alt="Capitec adoption ladder"><div class="insight-box">Only {metrics['deep_ecosystem_rate'] * 100:.1f}% of modeled users reach deep ecosystem status, which means there is still a wide middle layer of digitally active but shallow users.</div></article>
-          <article class="panel"><h3>What the ladder says</h3><p>These are the first signals that matter if the goal is stronger customer value, not only more registrations.</p><div class="signal-grid"><div class="signal-card"><span>Activation</span><strong>{metrics['digital_active_rate'] * 100:.1f}%</strong><p>Digital use is strong enough to support self-serve growth.</p></div><div class="signal-card"><span>Depth</span><strong>{metrics['two_plus_products_rate'] * 100:.1f}%</strong><p>Two-plus product use is where the ecosystem story starts to matter.</p></div><div class="signal-card"><span>Trust</span><strong>{metrics['repeat_failure_share'] * 100:.1f}%</strong><p>Repeat failure exposure is still large enough to cut into retention.</p></div></div></article>
+          <article class="panel"><h3>Adoption ladder</h3><p>Moving from activity into depth is the real step to watch.</p><img src="./assets/adoption_ladder.png" alt="Capitec adoption ladder"><div class="insight-box">Only {metrics['deep_ecosystem_rate'] * 100:.1f}% of modeled users reach deep ecosystem status inside the digitally active, primary-banked ladder, so the middle of the funnel is still doing most of the work.</div></article>
+          <article class="panel"><h3>What the ladder says</h3><p>These are the first signals worth watching if the goal is broader, more durable product use.</p><div class="signal-grid"><div class="signal-card"><span>Activation</span><strong>{metrics['digital_active_rate'] * 100:.1f}%</strong><p>Digital use is strong enough to support self-serve growth.</p></div><div class="signal-card"><span>Depth</span><strong>{metrics['two_plus_products_rate'] * 100:.1f}%</strong><p>Multi-product depth is still narrower than the active customer base.</p></div><div class="signal-card"><span>Trust</span><strong>{metrics['repeat_failure_share'] * 100:.1f}%</strong><p>Repeat failure exposure is a smaller share, but it carries the sharpest churn risk in the model.</p></div></div></article>
         </div>
       </section>
       <section>
@@ -1362,10 +1364,10 @@ This model follows the consumer banking journey across activation, product attac
       <section>
         <div class="section-label">03 &middot; Retention and trust</div>
         <h2>Depth helps retention. Failure breaks it.</h2>
-        <p class="section-desc">The strongest retention is not sitting in the light-touch layer. It shows up where users have gone deeper into the ecosystem. At the same time, repeated failed transactions erode trust fast enough to become a product problem, not only a support problem.</p>
+        <p class="section-desc">Retention is strongest in the deeper-product groups. At the same time, repeated failed transactions are one of the clearest warning signs that the next month is becoming more fragile.</p>
         <div class="grid-2">
-          <article class="panel"><h3>Retention by depth</h3><p>Product depth is strongly linked to whether customers keep showing up.</p><img src="./assets/retention_by_depth.png" alt="Retention by product depth"><div class="insight-box">Users with 4+ products retain {metrics['depth_retention_lift'] * 100:.1f} percentage points better than core-only users in this model.</div></article>
-          <article class="panel"><h3>Failure impact</h3><p>Repeated failed transaction months pull support demand up and make the next month more fragile.</p><img src="./assets/failure_impact.png" alt="Failure impact on next-month churn"><div class="insight-box">The trust cost of repeat failure is not subtle. It raises support demand and increases next-month churn at the same time.</div></article>
+          <article class="panel"><h3>Retention by depth</h3><p>Product depth is closely linked to whether customers keep showing up.</p><img src="./assets/retention_by_depth.png" alt="Retention by product depth"><div class="insight-box">Users with 4+ products retain {metrics['depth_retention_lift'] * 100:.1f} percentage points better than core-only users in this model.</div></article>
+          <article class="panel"><h3>Failure impact</h3><p>Repeat-failure months pull support demand up and make the next month more fragile.</p><img src="./assets/failure_impact.png" alt="Failure impact on next-month churn"><div class="insight-box">Repeat failure is the clearest trust-friction signal in this model because it lifts support demand and next-month churn at the same time.</div></article>
         </div>
       </section>
       <section>
@@ -1373,12 +1375,12 @@ This model follows the consumer banking journey across activation, product attac
         <h2>What product leadership should do next.</h2>
         <p class="section-desc">These are practical decisions shaped by the modeled signals, not generic fintech advice.</p>
         <div class="rec-grid">
-          <article class="rec-card" data-n="1"><div class="rec-tag growth">Growth</div><h3>Move shallow digital users into a second and third product.</h3><p>Activation alone is not enough. Durable value starts to show up once customers move beyond core banking.</p></article>
-          <article class="rec-card" data-n="2"><div class="rec-tag trust">Trust</div><h3>Escalate repeated transaction failure into weekly product review.</h3><p>Repeat failure months raise next-month churn by {metrics['repeat_failure_churn_gap'] * 100:.1f} percentage points versus clean transaction months.</p></article>
-          <article class="rec-card" data-n="3"><div class="rec-tag depth">Product depth</div><h3>Use `{metrics['top_attach_product']}` as a low-friction attach path.</h3><p>The easiest attach product among primary-banked users is already visible. That makes it a practical growth lever.</p></article>
-          <article class="rec-card" data-n="4"><div class="rec-tag ops">Operations</div><h3>Do not treat support and product as separate on failure-heavy journeys.</h3><p>Where trust breaks, both teams are looking at the same commercial problem from different sides.</p></article>
+          <article class="rec-card" data-n="1"><div class="rec-tag growth">Growth</div><h3>Move shallow digital users into a second product before pushing broader cross-sell.</h3><p>The gap between active users and deeper-product users is still wide, so the first step is depth, not breadth.</p></article>
+          <article class="rec-card" data-n="2"><div class="rec-tag trust">Trust</div><h3>Review repeated transaction failure in weekly product health checks.</h3><p>Repeat-failure months raise next-month churn by {metrics['repeat_failure_churn_gap'] * 100:.1f} percentage points versus clean transaction months.</p></article>
+          <article class="rec-card" data-n="3"><div class="rec-tag depth">Product depth</div><h3>Use `{metrics['top_attach_product']}` and savings as the first expansion paths.</h3><p>Those are the easiest attach products among primary-banked users in this model, so they are the most defensible place to start.</p></article>
+          <article class="rec-card" data-n="4"><div class="rec-tag ops">Operations</div><h3>Track support and failure together on failure-heavy journeys.</h3><p>When repeat failure clusters, support demand and next-month churn both worsen, so the issue should not sit in one team alone.</p></article>
         </div>
-        <div class="method-note">This case study uses synthetic but behaviorally consistent data designed to reflect a large consumer fintech ecosystem. It is a decision model, not a claim of access to internal Capitec data.</div>
+        <div class="method-note">This case study uses synthetic but behaviorally consistent data designed to reflect a large consumer fintech ecosystem. It is an operating model, not a claim of access to internal Capitec data.</div>
       </section>
     </div>
   </main>
